@@ -72,6 +72,14 @@ A notebook for each episode runs its commands on its code, as the episode left i
 
 ## Run it
 
+A coding agent can take you through it, whether you want to try the model, train it or contribute, once you give it
+this prompt.
+
+```text
+Set up mvGPT with me from https://github.com/nenuadrian/mvGPT
+and read skills/mvgpt/SKILL.md first.
+```
+
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
