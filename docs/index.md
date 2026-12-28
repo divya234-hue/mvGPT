@@ -10,6 +10,8 @@ it one tagged step at a time and then takes it through the training pipeline of 
 Each episode adds a page here. The episodes that step off the pipeline keep their code in `side-quests/`, and
 [Side quests](side-quests.md) lists them.
 
+Questions and ideas are welcome on [Discord](https://discord.gg/VYERpfXXru).
+
 ## The model at a glance
 
 | Property | Value |

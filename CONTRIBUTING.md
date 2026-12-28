@@ -20,7 +20,8 @@ You'll be credited in the README and in a video, whether or not your change ends
 - An explanation that lost you. If you had to read a paragraph three times, it needs work, and an issue
   that says where you got stuck is a contribution.
 
-A typo or a small fix can go straight to a pull request.
+A typo or a small fix can go straight to a pull request, and questions are welcome on
+[Discord](https://discord.gg/VYERpfXXru).
 
 ## Credit
 
