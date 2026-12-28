@@ -96,7 +96,7 @@ to a server with `git archive` over SSH, builds the image there and swaps the ru
 a new one:
 
 ```bash
-serve/deploy.sh debian@208.113.215.123    # http://208.113.215.123:7860
+serve/deploy.sh debian@203.0.113.7    # http://203.0.113.7:7860
 ```
 
 The container restarts with the server, and a volume keeps the models it downloaded from the Hub.
