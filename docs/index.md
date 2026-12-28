@@ -32,6 +32,14 @@ All of these come from one dataclass, `GPTConfig`, in
 [`mvgpt/model.py`](https://github.com/nenuadrian/mvGPT/blob/main/mvgpt/model.py). A trained model only loads
 into a GPT built with the config it was trained with, since the config fixes every tensor's shape.
 
+## On the Hugging Face Hub
+
+| Model | What it has |
+| --- | --- |
+| [mvGPT](https://huggingface.co/nenuadrian/mvGPT) | The model in the format of transformers and for the browser, with a tag per episode that changed it ([Sharing and serving](deploy.md)) |
+| [mvGPT-checkpoints](https://huggingface.co/nenuadrian/mvGPT-checkpoints) | The checkpoints of the episodes, which the notebooks load |
+| [nanoMMO-storyteller](https://huggingface.co/nenuadrian/nanoMMO-storyteller) | mvGPT's 110M model of web text, trained further to write tales for the MMORPG [nanoMMO](https://nanommo.github.io) |
+
 ## With a coding agent
 
 An agent such as Claude Code or Codex can take you through the setup. Give it the prompt below, and it asks if you want

@@ -19,6 +19,7 @@ laptop.
 <div align="center">
   <a href="https://www.youtube.com/playlist?list=PLR-9Y4UPbi8n5DURn9WMeMu3V_EJ7GD-A"><img src="https://img.shields.io/badge/YouTube-watch%20the%20series-FF0000?logo=youtube&amp;logoColor=white" alt="YouTube"></a>
   <a href="https://discord.gg/VYERpfXXru"><img src="https://img.shields.io/badge/Discord-join%20the%20chat-5865F2?logo=discord&amp;logoColor=white" alt="Join the chat on Discord"></a>
+  <a href="https://huggingface.co/nenuadrian/mvGPT"><img src="https://img.shields.io/badge/Hugging%20Face-trained%20models-FFD21E?logo=huggingface&amp;logoColor=black" alt="The trained models on Hugging Face"></a>
   <a href="https://github.com/nenuadrian/mvGPT/actions/workflows/docs.yml"><img src="https://github.com/nenuadrian/mvGPT/actions/workflows/docs.yml/badge.svg" alt="Docs"></a>
 </div>
 
