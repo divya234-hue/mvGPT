@@ -15,7 +15,21 @@ def test_arithmetic():
 
 
 def test_refuses_what_isnt_arithmetic():
-    for expression in ["__import__('os').system('ls')", "2 ** 1000", "abs(-3)", "x + 1", "1 / 0", "3 +", "", "1" * 101]:
+    for expression in [
+        "__import__('os').system('ls')",
+        "2 ** 1000",
+        "abs(-3)",
+        "x + 1",
+        "1 / 0",
+        "3 +",
+        "",
+        "1" * 101,
+        "1e308 * 10",
+        "1e999",
+        "-1e308 * 10",
+        "1e308 * 10 - 1e308 * 10",
+        "1e308 / 1e-308",
+    ]:
         assert calculate(expression) == "error", expression
 
 
