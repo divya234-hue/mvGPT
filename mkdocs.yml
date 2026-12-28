@@ -42,6 +42,8 @@ extra:
       link: https://mvgpt.nenuadrian.com
     - icon: fontawesome/brands/discord
       link: https://discord.gg/VYERpfXXru
+    - icon: simple/huggingface
+      link: https://huggingface.co/nenuadrian/mvGPT
     - icon: fontawesome/brands/github
       link: https://github.com/nenuadrian/mvGPT
 
@@ -114,6 +116,7 @@ nav:
   - Serving:
       - Sharing and serving: deploy.md
       - Serving many at once: serving.md
+      - The models on Hugging Face: https://huggingface.co/nenuadrian/mvGPT
   - Inside the model:
       - Attention heads and the logit lens: attention.md
       - Features, with a sparse autoencoder: sae.md
