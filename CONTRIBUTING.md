@@ -20,6 +20,17 @@ You'll be credited in the README and in a video, whether or not your change ends
 - An explanation that lost you. If you had to read a paragraph three times, it needs work, and an issue
   that says where you got stuck is a contribution.
 
+If you'd like a task to start with, the issues have labels that say what each takes. A comment on the issue that you're
+taking it keeps two people from writing the same change.
+
+| Label | What to expect |
+|---|---|
+| [good first issue](https://github.com/nenuadrian/mvGPT/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) | A small task that names the files to change and says when it is done |
+| [intermediate](https://github.com/nenuadrian/mvGPT/issues?q=is%3Aissue+is%3Aopen+label%3A%22intermediate%22) | Several files in one or two parts of the project |
+| [advanced](https://github.com/nenuadrian/mvGPT/issues?q=is%3Aissue+is%3Aopen+label%3A%22advanced%22) | A method from a paper, or a task that goes deep into one part |
+| [full stack](https://github.com/nenuadrian/mvGPT/issues?q=is%3Aissue+is%3Aopen+label%3A%22full+stack%22) | A feature that goes from the model or the data to the server, the app or the evaluation |
+| [accessibility](https://github.com/nenuadrian/mvGPT/issues?q=is%3Aissue+is%3Aopen+label%3A%22accessibility%22) | Makes the pages easier to use for people with a disability |
+
 A typo or a small fix can go straight to a pull request, and questions are welcome on
 [Discord](https://discord.gg/VYERpfXXru).
 
