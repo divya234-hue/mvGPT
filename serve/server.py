@@ -4,6 +4,7 @@ import os
 import queue
 import threading
 import time
+import traceback
 import uuid
 from dataclasses import dataclass, field
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -15,6 +16,7 @@ from mvgpt.tokenizer import detokenize
 
 REPO = os.environ.get("MVGPT_REPO", "nenuadrian/mvGPT")
 REVISION = os.environ.get("MVGPT_REVISION", "ep003-sft")
+LONGEST = 64 * 1024  # bytes of a request, far more than a context window of text
 
 
 # eq=False: two requests asking for the same thing are still two requests.
@@ -27,6 +29,7 @@ class Request:
     # Filled in by the model's thread, which sets done when they're ready.
     tokens: list = field(default_factory=list)
     finish_reason: str = "length"
+    failed: bool = False
     done: threading.Event = field(default_factory=threading.Event)
 
 
@@ -76,7 +79,13 @@ def serve(model, tokenizer, requests, max_batch, wait):
                 batch.append(requests.get(timeout=max(0.0, deadline - time.monotonic())))
             except queue.Empty:
                 break
-        write(model, batch, tokenizer.pad_token_id, tokenizer.eos_token_id)
+        try:
+            write(model, batch, tokenizer.pad_token_id, tokenizer.eos_token_id)
+        except Exception:
+            # Without this, an error would end the thread, and all later requests would wait for good.
+            traceback.print_exc()
+            for r in batch:
+                r.failed = True
         for r in batch:
             r.done.set()
 
@@ -88,12 +97,35 @@ def decode(tokenizer, ids):
     return tokenizer.decode(ids)
 
 
+def parse(data, tokenizer, context, vocabulary):
+    # Checks a request before it joins a batch, where a bad value would fail the others too.
+    body = json.loads(data)
+    if not isinstance(body, dict) or not isinstance(body.get("prompt"), str):
+        raise ValueError("prompt has to be a string")
+    max_tokens, temperature, top_k = body.get("max_tokens", 100), body.get("temperature", 0.8), body.get("top_k", 50)
+    if not isinstance(max_tokens, int) or max_tokens < 1:
+        raise ValueError("max_tokens has to be a whole number from 1")
+    if not isinstance(temperature, (int, float)) or not 0 <= temperature <= 2:
+        raise ValueError("temperature has to be a number from 0 to 2")
+    if not isinstance(top_k, int) or top_k < 1:
+        raise ValueError("top_k has to be a whole number from 1")
+    if temperature < 0.01:
+        # We can't divide by 0. The likeliest token alone is what the temperature comes down to there.
+        temperature, top_k = 1.0, 1
+    ids = tokenizer(body["prompt"]).input_ids
+    # The prompt and what's written after it have to fit in the context window.
+    room = context - len(ids)
+    if not ids or room < 1:
+        raise ValueError(f"the prompt is {len(ids)} tokens, and has to be from 1 to {context - 1}")
+    return Request(ids, min(max_tokens, room), temperature, min(top_k, vocabulary))
+
+
 class Server(ThreadingHTTPServer):
     # Connections waiting for the server to accept them. With the default, 5, a crowd gets turned away.
     request_queue_size = 128
 
 
-def handler(tokenizer, context, requests):
+def handler(tokenizer, context, vocabulary, requests):
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             if self.path != "/health":
@@ -103,23 +135,24 @@ def handler(tokenizer, context, requests):
         def do_POST(self):
             if self.path != "/v1/completions":
                 return self.reply(404, {"error": {"message": "not found"}})
-            body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-            ids = tokenizer(body["prompt"]).input_ids
-            # The prompt and what's written after it have to fit in the context window.
-            room = context - len(ids)
-            if room < 1:
-                return self.reply(400, {"error": {"message": f"the prompt is {len(ids)} tokens, of {context}"}})
-            r = Request(ids, min(body.get("max_tokens", 100), room), body.get("temperature", 0.8),
-                        body.get("top_k", 50))
+            length = self.headers.get("Content-Length", "")
+            if not length.isdecimal() or int(length) > LONGEST:
+                return self.reply(413, {"error": {"message": f"a request has up to {LONGEST} bytes"}})
+            try:
+                r = parse(self.rfile.read(int(length)), tokenizer, context, vocabulary)
+            except (ValueError, RecursionError) as error:
+                return self.reply(400, {"error": {"message": str(error)}})
             # This thread waits while the model's thread writes.
             requests.put(r)
             r.done.wait()
+            if r.failed:
+                return self.reply(500, {"error": {"message": "the model failed on this batch"}})
             self.reply(200, {
                 "id": f"cmpl-{uuid.uuid4().hex}", "object": "text_completion", "created": int(time.time()),
                 "model": f"{REPO}@{REVISION}",
                 "choices": [{"index": 0, "text": decode(tokenizer, r.tokens), "finish_reason": r.finish_reason}],
-                "usage": {"prompt_tokens": len(ids), "completion_tokens": len(r.tokens),
-                          "total_tokens": len(ids) + len(r.tokens)},
+                "usage": {"prompt_tokens": len(r.ids), "completion_tokens": len(r.tokens),
+                          "total_tokens": len(r.ids) + len(r.tokens)},
             })
 
         def reply(self, status, body):
@@ -150,7 +183,8 @@ def main():
     threading.Thread(target=serve, args=(model, tokenizer, requests, args.batch, args.wait / 1000), daemon=True).start()
     # In Docker, the server has to listen on all interfaces for a published port to reach it.
     host = os.environ.get("HOST", "127.0.0.1")
-    server = Server((host, args.port), handler(tokenizer, model.config.max_position_embeddings, requests))
+    config = model.config
+    server = Server((host, args.port), handler(tokenizer, config.max_position_embeddings, config.vocab_size, requests))
     print(f"serving {REPO}@{REVISION} on http://{host}:{args.port}, up to {args.batch} requests at once", flush=True)
     server.serve_forever()
 

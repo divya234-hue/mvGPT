@@ -33,8 +33,17 @@ curl http://127.0.0.1:8000/v1/completions -H "Content-Type: application/json" \
 A request has a `prompt`, and can set `max_tokens` (100), `temperature` (0.8) and `top_k` (50), an
 extra field vLLM takes too. `finish_reason` is `stop` when the model wrote the end of text, and
 `length` when it reached `max_tokens`. The prompt and what's written after it have to fit in the
-context window: a longer prompt gets a 400, and `max_tokens` is cut to the room left. OpenAI's own
-Python client works with it, pointed at the server:
+context window, and `max_tokens` is cut to the room left. At temperature 0, the model takes the
+likeliest token each time.
+
+| Status | Sent for |
+| --- | --- |
+| 400 | A body that isn't JSON, a prompt that is empty, too long or not a string, a temperature outside 0 to 2, or a `max_tokens` or `top_k` below 1 |
+| 413 | A request of more than 64 KB, or one that doesn't give its length |
+| 500 | An error in the model, which goes to the log. The server carries on with the next batch |
+
+`parse` checks a request before it joins a batch, since the requests in a batch share the model's step, and a value
+that raises there would fail them all. OpenAI's own Python client works with the server when pointed at it:
 
 ```python
 from openai import OpenAI
