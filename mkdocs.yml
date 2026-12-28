@@ -40,6 +40,8 @@ extra:
   social:
     - icon: fontawesome/solid/globe
       link: https://mvgpt.nenuadrian.com
+    - icon: fontawesome/brands/discord
+      link: https://discord.gg/VYERpfXXru
     - icon: fontawesome/brands/github
       link: https://github.com/nenuadrian/mvGPT
 
