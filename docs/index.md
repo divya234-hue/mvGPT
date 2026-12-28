@@ -30,6 +30,17 @@ All of these come from one dataclass, `GPTConfig`, in
 [`mvgpt/model.py`](https://github.com/nenuadrian/mvGPT/blob/main/mvgpt/model.py). A trained model only loads
 into a GPT built with the config it was trained with, since the config fixes every tensor's shape.
 
+## With a coding agent
+
+An agent such as Claude Code or Codex can take you through the setup. Give it the prompt below, and it asks if you want
+to try the model, train it or contribute, then follows
+[`skills/mvgpt/SKILL.md`](https://github.com/nenuadrian/mvGPT/blob/main/skills/mvgpt/SKILL.md).
+
+```text
+Set up mvGPT with me from https://github.com/nenuadrian/mvGPT
+and read skills/mvgpt/SKILL.md first.
+```
+
 ## Run it
 
 ```bash
