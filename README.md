@@ -266,9 +266,7 @@ set the code up and send a change.
 
 ### Contributors
 
-- [nenuadrian](https://github.com/nenuadrian) builds mvGPT and the series.
-
-Your name goes here once your change is in.
+- [nenuadrian](https://github.com/nenuadrian), [pull requests](https://github.com/nenuadrian/mvGPT/pulls?q=is%3Apr+author%3Anenuadrian)
 
 ## Docs
 

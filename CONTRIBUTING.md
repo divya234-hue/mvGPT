@@ -25,8 +25,8 @@ A typo or a small fix can go straight to a pull request, and questions are welco
 
 ## Credit
 
-Once your change is in, your name goes on the [list of contributors](README.md#contributors) with what you
-did, and I thank you by name in a video of the series. Say in the pull request which name and link you'd
+Once your change is in, the [list of contributors](README.md#contributors) links to your GitHub profile and
+your pull requests, and I thank you by name in a video of the series. Say in the pull request which name you'd
 like me to use, or that you prefer to stay anonymous.
 
 ## Set it up
