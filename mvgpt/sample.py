@@ -23,7 +23,8 @@ def main():
     parser.add_argument("prompt", nargs="?", default="Once upon a time")
     parser.add_argument("-n", "--stories", type=int, default=2)
     parser.add_argument("--tokens", type=int, default=200)
-    parser.add_argument("--temperature", type=float, default=0.8)
+    parser.add_argument("--temperature", type=float, default=0.8,
+                        help="Use 0 to always pick the likeliest token or a positive number to sample (default: 0.8).")
     parser.add_argument("--top-k", type=int, default=50)
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()

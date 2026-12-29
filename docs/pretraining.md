@@ -90,8 +90,10 @@ python mvgpt/sample.py checkpoints/pretrain/model.pt "Once upon a time"
 ## Sampling
 
 [`mvgpt/sample.py`](https://github.com/nenuadrian/mvGPT/blob/main/mvgpt/sample.py) writes stories from a prompt.
-At each step it divides the logits by a temperature (below 1 sharpens the distribution, above 1
-flattens it), keeps the 50 most likely tokens, and samples from their softmax. It stops at
+With `--temperature 0` it picks the likeliest token at every step. With a positive temperature
+(the default is 0.8), it divides the logits by that temperature, keeps the 50 most likely tokens,
+and samples from their softmax. Values below 1 sharpen the distribution and values above 1
+flatten it. A negative temperature raises an error. Generation stops at
 `<|endoftext|>` or after 200 tokens.
 
 ## Evaluation

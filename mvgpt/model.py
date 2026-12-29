@@ -441,6 +441,8 @@ class GPT(nn.Module):
 
     @torch.no_grad()
     def generate(self, idx, max_new_tokens, temperature=1.0, top_k=None, eos_id=None, use_cache=True):
+        if temperature < 0:
+            raise ValueError("temperature must be zero or positive")
         cache = None
         window = self.config.block_size
         for _ in range(max_new_tokens):
@@ -458,12 +460,15 @@ class GPT(nn.Module):
                     cache.slide(window - 1)
                 # The newest token alone: the cache has the keys and values of the ones before it.
                 logits, _ = self(idx[:, -1:], cache=cache)
-            logits = logits[:, -1, :] / temperature
-            if top_k is not None:
-                kth = torch.topk(logits, top_k).values[:, [-1]]
-                logits[logits < kth] = -float("inf")
-            probs = F.softmax(logits, dim=-1)
-            next_id = torch.multinomial(probs, num_samples=1)
+            if temperature == 0:
+                next_id = logits[:, -1, :].argmax(dim=-1, keepdim=True)
+            else:
+                logits = logits[:, -1, :] / temperature
+                if top_k is not None:
+                    kth = torch.topk(logits, top_k).values[:, [-1]]
+                    logits[logits < kth] = -float("inf")
+                probs = F.softmax(logits, dim=-1)
+                next_id = torch.multinomial(probs, num_samples=1)
             idx = torch.cat([idx, next_id], dim=1)
             if eos_id is not None and (next_id == eos_id).all():
                 break
