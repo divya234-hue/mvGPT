@@ -67,6 +67,7 @@ its cache, and skip what your machine can't run.
 ## Open the pull request
 
 - Push your branch to your fork and open the pull request against `main`, with one change in it.
+- You don't need to ask for a review, since GitHub requests mine when you open the pull request.
 - GitHub runs the tests and builds the docs for each pull request, on Linux with a CPU. For your first one, the
   checks wait until I've had a look and started them.
 - Say how you tested it. The output of `python -m pytest tests` on your machine still helps, along with the machine
