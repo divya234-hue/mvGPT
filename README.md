@@ -102,6 +102,7 @@ python mvgpt/hub.py checkpoints/sft/model.pt hf/sft  # save it as a GPT-2 for tr
 python serve/app.py          # write stories in a web app, at http://127.0.0.1:7860
 python train/preferences.py 2000 200  # pairs of stories, the one that uses more of the words preferred
 python train/dpo.py 10                # learn from the pairs with DPO for 10 minutes
+python -m pytest tests/test_dpo.py  # the loss against the formula, without prompts and padding, and what training does
 python train/ppo.py 10 0.05           # reinforcement learning with PPO, a KL weight of 0.05, for 10 minutes
 python train/lora.py 10               # fine-tune on instructions with LoRA, 2% of the weights, for 10 minutes
 python -m pytest tests/test_lora.py  # fresh adapters, what a training step changes, and the merged model
