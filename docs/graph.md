@@ -8,14 +8,14 @@ learns to ask it: it writes a query, the program running it sends the query to t
 the model answers from what comes back.
 
 The database is smollerGraph, a graph database built from scratch in C++ in the sibling series,
-[Building smollerGraph](https://smollergraph.nenuadrian.com). By its episode 10 it holds the mammals
+[Building smollerGraph](https://smollergraph.github.io). By its episode 10 it holds the mammals
 and birds on [Wikidata](https://www.wikidata.org), and answers a small subset of
 [Cypher](https://opencypher.org), the query language of Neo4j and other graph databases.
 
 ## The graph
 
 ```bash
-git clone https://github.com/nenuadrian/smollerGraph && cd smollerGraph && git checkout ep010/end
+git clone https://github.com/smollerGraph/smollerGraph && cd smollerGraph && git checkout ep010/end
 cmake -S . -B build -G Ninja && cmake --build build   # CMake 3.28 or newer, Ninja and a C++20 compiler
 ./build/sg load wikidata.sg data/wikidata.txt
 ./build/sg serve wikidata.sg 8474
