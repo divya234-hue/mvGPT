@@ -67,8 +67,10 @@ its cache, and skip what your machine can't run.
 ## Open the pull request
 
 - Push your branch to your fork and open the pull request against `main`, with one change in it.
-- Say how you tested it. The tests don't run on GitHub yet, which is why the output of
-  `python -m pytest tests` on your machine helps, along with the machine it ran on.
+- GitHub runs the tests and builds the docs for each pull request, on Linux with a CPU. For your first one, the
+  checks wait until I've had a look and started them.
+- Say how you tested it. The output of `python -m pytest tests` on your machine still helps, along with the machine
+  it ran on, since a Mac or an NVIDIA GPU can give a different result.
 - A change that claims a better loss or a faster run needs its numbers, with the command, the seed, the
   hardware and the same run without the change.
 - `mvgpt/model.py` stays plain PyTorch that a newcomer can follow, even where a cleverer version would be
