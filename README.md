@@ -104,6 +104,7 @@ python train/preferences.py 2000 200  # pairs of stories, the one that uses more
 python train/dpo.py 10                # learn from the pairs with DPO for 10 minutes
 python train/ppo.py 10 0.05           # reinforcement learning with PPO, a KL weight of 0.05, for 10 minutes
 python train/lora.py 10               # fine-tune on instructions with LoRA, 2% of the weights, for 10 minutes
+python -m pytest tests/test_lora.py  # fresh adapters, what a training step changes, and the merged model
 python train/pretrain.py 10 --rope    # pretrain with rotary position embeddings, to checkpoints/pretrain-rope
 python serve/server.py        # the model as an OpenAI-style completions API, at http://127.0.0.1:8000
 python serve/load.py          # a crowd of players against the server: tokens a second, and how long they wait
