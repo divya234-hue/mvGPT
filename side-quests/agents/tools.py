@@ -1,4 +1,5 @@
 import ast
+import math
 import operator
 import re
 
@@ -30,13 +31,15 @@ def calculate(expression, longest=100):
         return "error"
     try:
         return show(value(ast.parse(expression.strip(), mode="eval").body))
-    except (SyntaxError, ValueError, ZeroDivisionError, RecursionError):
+    except (SyntaxError, ValueError, ZeroDivisionError, RecursionError, OverflowError):
         return "error"
 
 
 def show(number):
     # Whole numbers without a decimal point, others to 4 places, the way the examples write them.
     if isinstance(number, float):
+        if not math.isfinite(number):
+            raise ValueError(f"not finite: {number}")
         number = round(number, 4)
         if number == int(number):
             number = int(number)
