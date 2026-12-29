@@ -1,0 +1,63 @@
+name: Tests
+
+# Runs the tests of the pipeline and of the side quests on a CPU, and builds the docs of a pull request.
+#
+# The tests need neither data nor a trained model. MLX and Mojo are for a Mac, and their tests are skipped here.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# A newer push replaces the run of an older one.
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    if: github.repository == 'nenuadrian/mvGPT'
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.14"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      # PyTorch for the CPU comes first, since the build that PyPI has for Linux brings 3 GB of CUDA libraries.
+      - name: Install mvGPT
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt triton
+          pip install -e .
+
+      # Triton's interpreter runs the kernels of mvgpt/flash.py without a GPU.
+      - name: Run the tests
+        env:
+          TRITON_INTERPRET: "1"
+        run: python -m pytest tests side-quests -rs
+
+  # docs.yml publishes the docs after the merge, and this finds a broken link before it.
+  docs:
+    if: github.repository == 'nenuadrian/mvGPT' && github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-docs.txt
+      - run: pip install -r requirements-docs.txt
+      - run: mkdocs build --strict

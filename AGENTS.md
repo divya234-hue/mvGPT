@@ -24,8 +24,10 @@ pip install -r requirements-docs.txt && mkdocs build --strict   # the docs, whic
 
 - The tests take seconds and need neither data nor a trained model. They skip what a machine can't run, such as Triton
   without an NVIDIA GPU.
-- They don't run on GitHub. Run them before the pull request, and give their output and the machine in it.
-- The docs are built on GitHub after the merge, which is why the strict build above runs before the pull request.
+- `.github/workflows/tests.yml` runs the tests and the strict build of the docs on each pull request, on Linux with a
+  CPU. It skips MLX and Mojo, and it can't see a problem that shows on a Mac or an NVIDIA GPU alone. Run the tests
+  before the pull request too, and give their output and the machine in it.
+- With `TRITON_INTERPRET=1` and `pip install triton`, `tests/test_flash.py` runs on a CPU under Linux.
 
 Training needs data first. The commands run from the root of the repository.
 
@@ -81,8 +83,8 @@ python mvgpt/sample.py checkpoints/pretrain/model.pt "Once upon a time"
   in `serve/app.py` or `serve/server.py` breaks them.
 - The line numbers in `.pdbrc` and `docs/pdb.md` are those of the tag of their episode, and the code has moved since.
   Look up the line that the comment describes, and give pdb the number alone (`b 154`) for the script it runs.
-- `side-quests/mojo` doesn't compile with Mojo 1.3, which stops `python -m pytest tests side-quests`. Run the folders of
-  the other side quests by name.
+- `side-quests/mojo` doesn't compile with Mojo 1.3, which stops `python -m pytest tests side-quests` on a Mac. Run the
+  folders of the other side quests by name there.
 - An Intel Mac can't install `requirements.txt`, since MAX has no build for it.
 - `data/`, `checkpoints/`, `results/` and `runs/` stay out of git.
 
