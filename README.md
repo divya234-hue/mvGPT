@@ -24,10 +24,6 @@ laptop.
   <a href="https://github.com/nenuadrian/mvGPT/actions/workflows/docs.yml"><img src="https://github.com/nenuadrian/mvGPT/actions/workflows/docs.yml/badge.svg" alt="Docs"></a>
 </div>
 
-It's the code of the YouTube series [Minimum Viable GPT](https://mvgpt.nenuadrian.com), which builds
-it on camera, one tagged step at a time (`ep001/step-1`, ...), and then takes it through the
-training pipeline of a language model. The docs are at <https://nenuadrian.github.io/mvGPT/>.
-
 <!-- notebooks -->
 ## Each episode in Colab
 
